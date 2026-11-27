@@ -122,7 +122,7 @@ async function loadPage(ch, payload, { size, dpr }) {
     await sleep(200);
     let s = null; try { s = await ch.evaluate("window.spin && window.spin.ready ? { error: window.spin.error || null, info: window.spin.info || null, frames: window.spin.frames, mode: window.spin.mode } : null"); } catch {}
     if (s) { if (s.error) throw new Error(`render page: ${s.error}`); return { ...s, loadMs: Date.now() - t0 }; }
-    if (Date.now() - t0 > 90_000) throw new Error("render page did not get ready in 90 s");
+    if (Date.now() - t0 > 240_000) throw new Error("render page did not get ready in 240 s");   // the page itself waits up to 180 s for the faces (SwiftShader on a runner)
   }
 }
 
